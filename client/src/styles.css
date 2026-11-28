@@ -1899,6 +1899,97 @@ button {
   text-align: center;
 }
 
+.pagina-perfil {
+  width: min(100% - 2rem, 900px);
+  margin: 0 auto;
+  padding-block: 3rem 4rem;
+}
+
+.perfil__encabezado {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.perfil__encabezado h1 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+}
+
+.perfil__encabezado p {
+  color: var(--color-text-soft);
+}
+
+.perfil__tarjeta {
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: var(--color-alabastro);
+  box-shadow: var(--shadow);
+}
+
+.perfil__tarjeta h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.75rem;
+}
+
+.perfil__datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.perfil__dato {
+  min-width: 0;
+}
+
+.perfil__dato dt {
+  margin-bottom: 0.35rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.perfil__valor {
+  padding: 1rem;
+  border: 2px solid var(--color-siena);
+  border-radius: calc(var(--radius) / 2);
+  background: var(--color-white);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.perfil__enlace-pedidos {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto 0;
+  padding: 0.9rem 1.5rem;
+  border-radius: calc(var(--radius) / 2);
+  background-color: var(--color-siena);
+  color: var(--color-white);
+  font-weight: bold;
+  text-align: center;
+  transition: background-color var(--transition);
+}
+
+.perfil__enlace-pedidos:hover,
+.perfil__enlace-pedidos:focus-visible {
+  background-color: #8a4425;
+}
+
+@media (max-width: 480px) {
+  .pagina-perfil {
+    padding-block: 2rem 3rem;
+  }
+
+  .perfil__tarjeta {
+    padding: 1.5rem;
+  }
+
+  .perfil__datos {
+    grid-template-columns: 1fr;
+  }
+}
+
 .formulario-contacto label {
   font-weight: 600;
   font-size: 0.95rem;

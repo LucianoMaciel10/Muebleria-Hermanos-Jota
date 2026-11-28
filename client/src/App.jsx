@@ -17,6 +17,7 @@ import Registro from "./pages/Registro";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import MisPedidos from "./pages/MisPedidos";
+import Perfil from "./pages/Perfil";
 import { useCart } from "./context/CartContext";
 
 function App() {
@@ -103,7 +104,22 @@ function App() {
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
           <Route path="/carrito" element={<Carrito onNavigate={limpiarFiltros} />} />
-          <Route path="/mis-pedidos" element={<MisPedidos />} />
+          <Route 
+            path="/mis-pedidos" 
+            element={
+              <ProtectedRoute>
+                <MisPedidos />
+              </ProtectedRoute>
+            } 
+          />
+          <Route
+            path="/perfil"
+            element={
+              <ProtectedRoute>
+                <Perfil />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/admin/crear-producto"
             element={
