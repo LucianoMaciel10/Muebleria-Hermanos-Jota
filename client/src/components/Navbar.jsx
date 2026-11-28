@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext.jsx";
 
 function Navbar({ vista, onNavigate, cantidadCarrito }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const { usuario, logout } = useAuth();
 
   const ir = () => {
     onNavigate();
@@ -66,6 +68,49 @@ function Navbar({ vista, onNavigate, cantidadCarrito }) {
                 Contacto
               </Link>
             </li>
+            {usuario ? (
+              <li className="main-nav__auth-item">
+                <div className="main-nav__auth-actions">
+                  <Link
+                    to="/perfil"
+                    className="main-nav__auth-profile"
+                    onClick={ir}
+                    aria-current={vista === "perfil" ? "page" : undefined}
+                  >
+                    Mi perfil
+                  </Link>
+                  <button
+                    type="button"
+                    className="nav-auth-button nav-auth-button--primary"
+                    onClick={() => {
+                      logout();
+                      setMenuAbierto(false);
+                    }}
+                  >
+                    Logout
+                  </button>
+                </div>
+              </li>
+            ) : (
+              <li className="main-nav__auth-item">
+                <div className="main-nav__auth-actions">
+                  <Link
+                    to="/login"
+                    className="nav-auth-button nav-auth-button--primary"
+                    onClick={ir}
+                  >
+                    Login
+                  </Link>
+                  <Link
+                    to="/registro"
+                    className="nav-auth-button nav-auth-button--outline"
+                    onClick={ir}
+                  >
+                    Registro
+                  </Link>
+                </div>
+              </li>
+            )}
           </ul>
         </nav>
 
