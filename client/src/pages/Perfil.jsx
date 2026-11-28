@@ -84,9 +84,12 @@ function Perfil() {
             <dd className="perfil__valor">{usuario.rol}</dd>
           </div>
         </dl>
-        <Link to="/mis-pedidos" className="perfil__enlace-pedidos">
-          Ver mis pedidos
-        </Link>
+        {usuario.rol === "cliente" && (
+          <Link to="/mis-pedidos" className="perfil__enlace-pedidos">
+            Ver mis pedidos
+          </Link>
+        )}
+        
       </article>
     </section>
   );
