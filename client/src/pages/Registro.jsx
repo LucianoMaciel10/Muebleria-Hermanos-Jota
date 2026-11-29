@@ -32,9 +32,11 @@ export default function Registro() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errores, setErrores] = useState({});
+  const [enviando, setEnviando] = useState(false);
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (enviando) return;
     const nuevosErrores = validarCampos(nombre, email, password);
     setErrores(nuevosErrores);
 
@@ -46,6 +48,7 @@ export default function Registro() {
       return;
     }
 
+    setEnviando(true);
     try {
       await registro(nombre.trim(), email.trim(), password);
       toast.success('Registro e inicio de sesión exitoso.', {
@@ -54,6 +57,7 @@ export default function Registro() {
       });
       navigate(location.state?.desde || '/', { replace: true });
     } catch (err) {
+      setEnviando(false);
       toast.error(
         err instanceof Error && err.message
           ? err.message
