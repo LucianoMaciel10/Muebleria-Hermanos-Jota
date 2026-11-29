@@ -127,8 +127,8 @@ export default function Registro() {
         <p id="password-error" className="input-error-msg" role="alert">
           {errores.password || ''}
         </p>
-        <button type="submit" className="enviar-form">
-          Crear cuenta
+        <button type="submit" className="enviar-form" disabled={enviando}>
+          {enviando ? 'Creando cuenta...' : 'Crear cuenta'}
         </button>
       </form>
     </section>
