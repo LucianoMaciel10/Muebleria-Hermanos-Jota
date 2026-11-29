@@ -1,4 +1,4 @@
-import { useState, } from "react";
+import { useState } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -47,10 +47,6 @@ function App() {
     setCategoria(categoria);
   };
 
-
-
-
-  
   return (
     <>
       <Toaster />
@@ -103,14 +99,22 @@ function App() {
           <Route path="/contacto" element={<ContactForm />} />
           <Route path="/registro" element={<Registro />} />
           <Route path="/login" element={<Login />} />
-          <Route path="/carrito" element={<Carrito onNavigate={limpiarFiltros} />} />
-          <Route 
-            path="/mis-pedidos" 
+          <Route
+            path="/carrito"
+            element={
+              <Carrito
+                onNavigate={limpiarFiltros}
+                onCompraRealizada={recargarProductos}
+              />
+            }
+          />
+          <Route
+            path="/mis-pedidos"
             element={
               <ProtectedRoute>
                 <MisPedidos />
               </ProtectedRoute>
-            } 
+            }
           />
           <Route
             path="/perfil"

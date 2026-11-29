@@ -13,7 +13,7 @@ const formatearMoneda = (monto) =>
     maximumFractionDigits: 0,
   }).format(monto);
 
-function Carrito({ onNavigate }) {
+function Carrito({ onNavigate, onCompraRealizada }) {
   const { carrito, setCarrito } = useCart();
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -88,6 +88,7 @@ function Carrito({ onNavigate }) {
       }
 
       if (!respuesta.ok) {
+        onCompraRealizada?.(); // el stock cambió: refresca el catálogo
         throw new Error(
           data.mensaje ||
             data.error?.mensaje ||
@@ -96,6 +97,7 @@ function Carrito({ onNavigate }) {
       }
 
       setCarrito([]);
+      onCompraRealizada?.(); // catálogo con el stock descontado
       setVentana({
         titulo: "Compra realizada",
         mensaje:
