@@ -152,3 +152,53 @@ export function SkeletonDetalle({ mostrarAdmin = false }) {
     </section>
   );
 }
+
+// Esqueleto del perfil (misma estructura que Perfil)
+export function SkeletonPerfil({ mostrarPedidos = false }) {
+  return (
+    <section className="pagina-perfil">
+      <p className="sr-only" role="status">
+        Cargando perfil...
+      </p>
+
+      <div aria-hidden="true">
+        <header className="perfil__encabezado">
+          <h1>
+            <span className="skeleton-text">Hola, Nombre Apellido</span>
+          </h1>
+          <p>
+            <span className="skeleton-text">
+              Bienvenido a Mueblería Hermanos Jota
+            </span>
+          </p>
+        </header>
+
+        <article className="perfil__tarjeta">
+          <h2>
+            <span className="skeleton-text">Tus datos</span>
+          </h2>
+          <dl className="perfil__datos">
+            <div className="perfil__dato">
+              <dt>
+                <span className="skeleton-text">Email</span>
+              </dt>
+              <dd className="perfil__valor">
+                <span className="skeleton-text">cliente@hermanosjota.com</span>
+              </dd>
+            </div>
+            <div className="perfil__dato">
+              <dt>
+                <span className="skeleton-text">Rol</span>
+              </dt>
+              <dd className="perfil__valor">
+                <span className="skeleton-text">cliente</span>
+              </dd>
+            </div>
+          </dl>
+
+          {mostrarPedidos && <span className="skeleton skeleton-enlace-perfil" />}
+        </article>
+      </div>
+    </section>
+  );
+}

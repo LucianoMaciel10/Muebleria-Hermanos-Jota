@@ -2326,6 +2326,19 @@ button {
 .skeleton-accion--largo {
   width: 8.25rem;
 }
+.skeleton-enlace-perfil {
+  display: block;
+  width: 10.9rem;
+  max-width: 100%;
+  height: 3.4rem;
+  margin: 1.5rem auto 0;
+  border-radius: calc(var(--radius) / 2);
+}
+.perfil__tarjeta .skeleton,
+.perfil__tarjeta > h2 .skeleton-text,
+.perfil__dato > dt .skeleton-text {
+  background-color: #e6d0b6;
+}
 
 .skeleton-lista {
   list-style: none;

@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { SkeletonPerfil } from "../components/Skeletons";
 
 const base = import.meta.env.VITE_API_URL || "";
 
 function Perfil() {
-  const { token, logout } = useAuth();
+  const { token, usuario: usuarioSesion, logout } = useAuth();
   const [usuario, setUsuario] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
@@ -48,11 +49,7 @@ function Perfil() {
   }, [token, logout]);
 
   if (cargando) {
-    return (
-      <section className="pagina-perfil" aria-live="polite">
-        <p>Cargando perfil...</p>
-      </section>
-    );
+    return <SkeletonPerfil mostrarPedidos={usuarioSesion?.rol === "cliente"} />;
   }
 
   if (error) {
@@ -69,7 +66,7 @@ function Perfil() {
     <section className="pagina-perfil">
       <header className="perfil__encabezado">
         <h1>Hola, {usuario.nombre}</h1>
-        <p>Bienvenido a Muebleria Jota</p>
+        <p>Bienvenido a Mueblería Hermanos Jota</p>
       </header>
 
       <article className="perfil__tarjeta">
@@ -89,7 +86,6 @@ function Perfil() {
             Ver mis pedidos
           </Link>
         )}
-        
       </article>
     </section>
   );
